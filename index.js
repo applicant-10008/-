@@ -193,11 +193,17 @@ socialLinks.forEach(link => {
     .map(link => document.getElementById(link.hash.slice(1)))
     .filter(section => section);
 
-  const updateActiveSection = () => {
+    const updateActiveSection = () => {
+    const isAtBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+    const activationLine = Math.min(160, window.innerHeight * 0.25);
     const visibleSections = sections.filter(
-      section => section.getBoundingClientRect().top <= 160
+      section => section.getBoundingClientRect().top <= activationLine
     );
-    const activeSection = visibleSections[visibleSections.length - 1] || sections[0];
+    const activeSection = isAtBottom
+      ? sections[sections.length - 1]
+      : visibleSections[visibleSections.length - 1] || sections[0];
 
     sectionLinks.forEach(link => {
       if (link.hash === `#${activeSection.id}`) {
