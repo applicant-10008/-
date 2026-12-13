@@ -203,9 +203,11 @@ socialLinks.forEach(link => {
     const isAtBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 2;
-    const readingLine = window.innerWidth > 900
-      ? Math.min(160, window.innerHeight * 0.25)
-      : window.innerHeight * 0.35;
+        const readingLine = isAtBottom
+      ? window.innerHeight * 0.75
+      : window.innerWidth > 900
+        ? Math.min(160, window.innerHeight * 0.25)
+        : window.innerHeight * 0.35;
 
     const sectionAtReadingLine = sections.find(section => {
       const { top, bottom } = section.getBoundingClientRect();
@@ -214,8 +216,6 @@ socialLinks.forEach(link => {
 
     const activeSection = isAtTop
       ? sections[0]
-      : isAtBottom
-        ? sections[sections.length - 1]
         : sectionAtReadingLine ||
           sections.filter(
             section => section.getBoundingClientRect().top <= readingLine
