@@ -160,6 +160,12 @@ iframe {
     color: #121212;
 }
 
+.section-inner a[aria-current="location"] {
+    background-color: #00d4ff;
+    color: #121212;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+}
+
 .nav-toggle:focus-visible {
     outline: 5px solid #f6e074;
     outline-offset: 5px;

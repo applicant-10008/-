@@ -203,7 +203,9 @@ socialLinks.forEach(link => {
     const isAtBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 2;
-    const readingLine = window.innerHeight * 0.35;
+    const readingLine = window.innerWidth > 900
+      ? Math.min(160, window.innerHeight * 0.25)
+      : window.innerHeight * 0.35;
 
     const sectionAtReadingLine = sections.find(section => {
       const { top, bottom } = section.getBoundingClientRect();
