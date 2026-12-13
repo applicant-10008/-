@@ -161,8 +161,8 @@ iframe {
 }
 
 .section-inner a[aria-current="location"] {
-    background-color: #00d4ff;
-    color: #121212;
+    background-color: #00d4ff82;
+    color: #F9FAFB;
     box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
 }
 

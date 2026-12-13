@@ -189,26 +189,10 @@ socialLinks.forEach(link => {
 
 
   const sectionLinks = [...navigationLinks.querySelectorAll('a[href^="#"]')];
-  const sections = sectionLinks
-    .map(link => document.getElementById(link.hash.slice(1)))
-    .filter(section => section);
-
-
-
-
-      const updateActiveSection = () => {
-    if (!sections.length) return;
-
+  const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1))).filter(section => section);
+  const updateActiveSection = () => { if (!sections.length) return;
     const isAtTop = window.scrollY <= 1;
-    const isAtBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 2;
-        const readingLine = isAtBottom
-      ? window.innerHeight * 0.75
-      : window.innerWidth > 900
-        ? Math.min(160, window.innerHeight * 0.25)
-        : window.innerHeight * 0.35;
-
+    const readingLine = window.innerWidth > 900 ? Math.min(160, window.innerHeight *0.25) : window.innerHeight * 0.35;
     const sectionAtReadingLine = sections.find(section => {
       const { top, bottom } = section.getBoundingClientRect();
       return top <= readingLine && bottom > readingLine;
@@ -230,10 +214,6 @@ socialLinks.forEach(link => {
       }
     });
   };
-
-
- 
-
   window.addEventListener("scroll", updateActiveSection, { passive: true });
   window.addEventListener("resize", updateActiveSection);
   updateActiveSection();
