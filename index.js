@@ -170,3 +170,44 @@ socialLinks.forEach(link => {
   });
 });
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const sectionLinks = [...navigationLinks.querySelectorAll('a[href^="#"]')];
+  const sections = sectionLinks
+    .map(link => document.getElementById(link.hash.slice(1)))
+    .filter(section => section);
+
+  const updateActiveSection = () => {
+    const visibleSections = sections.filter(
+      section => section.getBoundingClientRect().top <= 160
+    );
+    const activeSection = visibleSections[visibleSections.length - 1] || sections[0];
+
+    sectionLinks.forEach(link => {
+      if (link.hash === `#${activeSection.id}`) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
+  updateActiveSection();
