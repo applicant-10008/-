@@ -193,32 +193,32 @@ socialLinks.forEach(link => {
     .map(link => document.getElementById(link.hash.slice(1)))
     .filter(section => section);
 
+
+
+
       const updateActiveSection = () => {
     if (!sections.length) return;
 
+    const isAtTop = window.scrollY <= 1;
     const isAtBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 2;
+    const readingLine = window.innerHeight * 0.35;
 
-    let activeSection = sections[0];
-    let largestVisibleHeight = 0;
-
-    sections.forEach(section => {
+    const sectionAtReadingLine = sections.find(section => {
       const { top, bottom } = section.getBoundingClientRect();
-      const visibleHeight = Math.max(
-        0,
-        Math.min(bottom, window.innerHeight) - Math.max(top, 0)
-      );
-
-      if (visibleHeight > largestVisibleHeight) {
-        largestVisibleHeight = visibleHeight;
-        activeSection = section;
-      }
+      return top <= readingLine && bottom > readingLine;
     });
 
-    if (isAtBottom) {
-      activeSection = sections[sections.length - 1];
-    }
+    const activeSection = isAtTop
+      ? sections[0]
+      : isAtBottom
+        ? sections[sections.length - 1]
+        : sectionAtReadingLine ||
+          sections.filter(
+            section => section.getBoundingClientRect().top <= readingLine
+          ).at(-1) ||
+          sections[0];
 
     sectionLinks.forEach(link => {
       if (link.hash === `#${activeSection.id}`) {
@@ -228,6 +228,9 @@ socialLinks.forEach(link => {
       }
     });
   };
+
+
+ 
 
   window.addEventListener("scroll", updateActiveSection, { passive: true });
   window.addEventListener("resize", updateActiveSection);
