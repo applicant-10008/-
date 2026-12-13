@@ -192,7 +192,7 @@ socialLinks.forEach(link => {
   const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1))).filter(section => section);
   const updateActiveSection = () => { if (!sections.length) return;
     const isAtTop = window.scrollY <= 1;
-    const readingLine = window.innerWidth > 900 ? Math.min(160, window.innerHeight *0.25) : window.innerHeight * 0.35;
+    const readingLine = window.innerWidth * 0.3;
     const sectionAtReadingLine = sections.find(section => {
       const { top, bottom } = section.getBoundingClientRect();
       return top <= readingLine && bottom > readingLine;
